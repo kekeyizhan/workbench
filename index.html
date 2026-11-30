@@ -2750,6 +2750,70 @@
   .ip-source-bar b { color:#065F46; }
   @media (max-width:768px) { .ipv2-arch-grid { grid-template-columns:1fr; } }
 </style>
+
+<style id="sd14Css">
+  /* v14 · 每日销售款式明细：商品缩略图 / 占位灰图 / 点击放大 */
+  .sd2-code-cell{white-space:nowrap;}
+  .sd2-imgbox{width:34px;height:34px;flex:0 0 34px;display:inline-flex;align-items:center;
+    justify-content:center;vertical-align:middle;margin-right:7px;border:1px solid #E2E8F0;
+    border-radius:6px;background:#F8FAFC;overflow:hidden;position:relative;}
+  .sd2-thumb{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in;
+    transition:transform .15s ease;}
+  .sd2-thumb:hover{transform:scale(1.08);}
+  .sd2-ph{display:none;width:100%;height:100%;align-items:center;justify-content:center;
+    background:#EEF2F6;color:#94A3B8;font-size:9px;letter-spacing:.5px;}
+  /* img 加载失败会被 onerror 移除，此时占位变成唯一子节点自动显现 */
+  .sd2-imgbox .sd2-ph:only-child{display:inline-flex;}
+  .sd2-zoom{position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.72);
+    display:none;align-items:center;justify-content:center;padding:20px;}
+  .sd2-zoom-box{background:#fff;border-radius:14px;padding:18px 18px 16px;
+    max-width:min(92vw,520px);box-shadow:0 24px 80px rgba(0,0,0,.32);position:relative;text-align:center;}
+  .sd2-zoom-close{position:absolute;top:8px;right:10px;border:0;background:#F1F5F9;
+    color:#475569;border-radius:6px;width:26px;height:26px;cursor:pointer;font-size:14px;}
+  .sd2-zoom-title{font-size:13px;color:#334155;padding:2px 34px 8px 4px;text-align:left;}
+  .sd2-zoom-box img{max-width:100%;max-height:70vh;border-radius:8px;display:block;margin:0 auto;}
+  .sd2-zoom-tip{margin-top:10px;font-size:11px;color:#94A3B8;}
+  #sd2ShopFilter,#sd2CatFilter{max-width:150px;}
+</style>
+<script id="sd14ImgMap">
+  /* 款号 → 商品主图映射（伯俊商品档案图库，一次性内联；同款只存一条，不逐行拉图） */
+  window.IMG_MAP = {"01047":"images/01047.jpg","01229":"images/01229.jpg","01253":"images/01253.jpg","01294":"images/01294.jpg","01296":"images/01296.jpg","01337":"images/01337.jpg","01351":"images/01351.jpg","01352":"images/01352.jpg","01704":"images/01704.jpg","01712":"images/01712.jpg","02050":"images/02050.jpg","02260":"images/02260.jpg","02263":"images/02263.jpg","02268":"images/02268.jpg","02269":"images/02269.jpg","02283":"images/02283.jpg","02421":"images/02421.jpg","03077":"images/03077.jpg","03158":"images/03158.jpg","03178":"images/03178.jpg","03181":"images/03181.jpg","03182":"images/03182.jpg","03183":"images/03183.jpg","03184":"images/03184.jpg","03185":"images/03185.jpg","03720":"images/03720.jpg","03739":"images/03739.jpg","03745":"images/03745.jpg","03747":"images/03747.jpg","03758":"images/03758.jpg","03760":"images/03760.jpg","03761":"images/03761.jpg","03970":"images/03970.jpg","03971":"images/03971.jpg","03972":"images/03972.jpg","03973":"images/03973.jpg","03974":"images/03974.jpg","03975":"images/03975.jpg","03976":"images/03976.jpg","03A00":"images/03A00.jpg","03D49":"images/03D49.jpg","03D78":"images/03D78.jpg","04497":"images/04497.jpg","06076":"images/06076.jpg","06127":"images/06127.jpg","06162":"images/06162.jpg","06164":"images/06164.jpg","06165":"images/06165.jpg","06175":"images/06175.jpg","15253":"images/15253.jpg","15258":"images/15258.jpg","15261":"images/15261.jpg","15262":"images/15262.jpg","15380":"images/15380.jpg","15381":"images/15381.jpg","15647":"images/15647.jpg","15659":"images/15659.jpg","15660":"images/15660.jpg","15753":"images/15753.jpg","15764":"images/15764.jpg","15765":"images/15765.jpg","15766":"images/15766.jpg","15768":"images/15768.jpg","18116":"images/18116.jpg","18118":"images/18118.jpg","18119":"images/18119.jpg","18120":"images/18120.jpg","18123":"images/18123.jpg","18124":"images/18124.jpg","18131":"images/18131.jpg","18132":"images/18132.jpg","18255":"images/18255.jpg","18267":"images/18267.jpg","18269":"images/18269.jpg","18288":"images/18288.jpg","18307":"images/18307.jpg","18309":"images/18309.jpg","18604":"images/18604.jpg","18612":"images/18612.jpg","18615":"images/18615.jpg","18617":"images/18617.jpg","18618":"images/18618.jpg","18623":"images/18623.jpg","18625":"images/18625.jpg","21538":"images/21538.jpg","21548":"images/21548.jpg","21663":"images/21663.jpg","22221":"images/22221.jpg","22223":"images/22223.jpg","24091":"images/24091.jpg","24100":"images/24100.jpg","24101":"images/24101.jpg","24110":"images/24110.jpg","24111":"images/24111.jpg","26201":"images/26201.jpg","26209":"images/26209.jpg","26233":"images/26233.jpg","26234":"images/26234.jpg","26235":"images/26235.jpg","26241":"images/26241.jpg","26251":"images/26251.jpg","26252":"images/26252.jpg","26259":"images/26259.jpg","26261":"images/26261.jpg","26270":"images/26270.jpg","26276":"images/26276.jpg","26280":"images/26280.jpg","26288":"images/26288.jpg","26299":"images/26299.jpg","26304":"images/26304.jpg","26307":"images/26307.jpg","26308":"images/26308.jpg","26311":"images/26311.jpg","26334":"images/26334.jpg","26344":"images/26344.jpg","26355":"images/26355.jpg","26357":"images/26357.jpg","26358":"images/26358.jpg","26381":"images/26381.jpg","26396":"images/26396.jpg","26397":"images/26397.jpg","26454":"images/26454.jpg","26614":"images/26614.jpg","27987":"images/27987.jpg","28040":"images/28040.jpg","28101":"images/28101.jpg","28102":"images/28102.jpg","28103":"images/28103.jpg","28108":"images/28108.jpg","28109":"images/28109.jpg","28110":"images/28110.jpg","28278":"images/28278.jpg","28321":"images/28321.jpg","28329":"images/28329.jpg","28334":"images/28334.jpg","28335":"images/28335.jpg","28355":"images/28355.jpg","28372":"images/28372.jpg","28382":"images/28382.jpg","28387":"images/28387.jpg","28388":"images/28388.jpg","28389":"images/28389.jpg","28394":"images/28394.jpg","28396":"images/28396.jpg","28521":"images/28521.jpg","28703":"images/28703.jpg","28705":"images/28705.jpg","28709":"images/28709.jpg","28730":"images/28730.jpg","28733":"images/28733.jpg","28735":"images/28735.jpg","28745":"images/28745.jpg","28760":"images/28760.jpg","28781":"images/28781.jpg","28794":"images/28794.jpg","34071":"images/34071.jpg","35111":"images/35111.jpg","35139":"images/35139.jpg","35159":"images/35159.jpg","36338":"images/36338.jpg","36339":"images/36339.jpg","36382":"images/36382.jpg","37091":"images/37091.jpg","50152":"images/50152.jpg","50163":"images/50163.jpg","50165":"images/50165.jpg","51126":"images/51126.jpg","51128":"images/51128.jpg","MD-5001ITA":"images/MD-5001ITA.jpg","MD-8003SVL":"images/MD-8003SVL.jpg","MD-9013WCB":"images/MD-9013WCB.jpg","MS4A008":"images/MS4A008.jpg","MS4A032":"images/MS4A032.jpg"};
+  /* IMG_MAP_END */
+  window.sd14Esc = function(s){
+    return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  };
+  /* 无图款直接输出占位灰块，不生成 img；有图款 onerror 自动移除破图并回落占位 */
+  window.sdImgCell = function(code, name){
+    var e=window.sd14Esc, ph='<span class="sd2-ph">无图</span>';
+    var u=(window.IMG_MAP||{})[code];
+    if(!u) return '<span class="sd2-imgbox" title="该款暂无商品主图">'+ph+'</span>';
+    return '<span class="sd2-imgbox">'+
+      '<img class="sd2-thumb" src="'+e(u)+'" alt="'+e(name||code)+'" loading="lazy" '+
+      'data-code="'+e(code)+'" data-name="'+e(name||code)+'" '+
+      'onerror="this.remove()" onclick="sdZoom(this)" title="点击放大商品图">'+
+      ph+'</span>';
+  };
+  window.sdZoom = function(img){
+    var e=window.sd14Esc, code=img.getAttribute('data-code')||'', name=img.getAttribute('data-name')||'';
+    var m=document.getElementById('sd2Zoom');
+    if(!m){
+      m=document.createElement('div'); m.id='sd2Zoom'; m.className='sd2-zoom';
+      m.addEventListener('click',function(ev){ if(ev.target===m) m.style.display='none'; });
+      document.body.appendChild(m);
+    }
+    m.innerHTML='<div class="sd2-zoom-box">'+
+      '<button class="sd2-zoom-close" onclick="document.getElementById(\'sd2Zoom\').style.display=\'none\'">✕</button>'+
+      '<div class="sd2-zoom-title"><b>'+e(code)+'</b> · '+e(name)+'</div>'+
+      '<img src="'+e(img.src)+'" alt="'+e(name)+'">'+
+      '<div class="sd2-zoom-tip">商品主图来自伯俊商品档案 · 点击空白处或按 Esc 关闭</div></div>';
+    m.style.display='flex';
+  };
+  document.addEventListener('keydown',function(ev){
+    if(ev.key==='Escape'){ var m=document.getElementById('sd2Zoom'); if(m) m.style.display='none'; }
+  });
+</script>
+
 </head>
 <body>
 
@@ -3557,7 +3621,8 @@
     <div class="nm-toolbar sd2-toolbar">
       <label class="sd2-switch" id="sd2GroupWrap"><input type="checkbox" id="sd2GroupChk" onchange="sdSetGroup(this.checked)"> 按款汇总（同店同款跨天合并）</label>
       <input class="nm-select" type="text" id="sd2Search" placeholder="搜索款号 / 款名 / 品类 / 门店…" oninput="sdSearch(this.value)" style="flex:1;min-width:190px;">
-      <select class="nm-select" id="sd2CatFilter" onchange="sdSetCat(this.value)"><option value="">全部品类</option></select>
+      <select class="nm-select" id="sd2ShopFilter" onchange="sdSetShop2(this.value)" title="表格内二次过滤：只列当前周期内有成交的门店"><option value="">全部门店</option></select>
+      <select class="nm-select" id="sd2CatFilter" onchange="sdSetCat(this.value)" title="表格内二次过滤：按当前周期成交额排序"><option value="">全部品类</option></select>
       <button class="nm-btn nm-btn-ghost" id="sd2MoreBtn" onclick="sdToggleAll()" style="display:none;font-size:12px;padding:3px 10px;"></button>
     </div>
     <div class="sd-table-wrap">
@@ -7392,7 +7457,7 @@
      一行 = 某店 + 某日 + 某款；跟随顶部周期/日期/门店筛选实时过滤
      ══════════════════════════════════════════════════════════════ */
   const SD = {
-    sortKey:'amt', sortDir:-1, group:false, search:'', cat:'',
+    sortKey:'amt', sortDir:-1, group:false, search:'', cat:'', shop2:'',
     drill:-1, collapse:false, limit:150,
     base:[], rows:[], sig:''
   };
@@ -7472,20 +7537,32 @@
     SD.base=sdBaseRows();
     const {start,end}=sdRange();
 
-    // 品类下拉（口径与「全店鞋类品类结构」一致：均为 SY.rows 的 cat，来自伯俊中类）
+    // v14 · 表格内二次筛选：选项只取当前周期 + 顶部门店范围内实际出现过的枚举，
+    // 按该范围成交金额降序；默认「全部品类 / 全部门店」，选中后即时过滤。
+    // 与顶部面板级筛选互不影响：这里只作用于 SD.base，不改 sbRows / KPI。
+    const catAmt={}, shopAmt={};
+    SD.base.forEach(r=>{ catAmt[r.cat]=(catAmt[r.cat]||0)+r.amt; shopAmt[r.shop]=(shopAmt[r.shop]||0)+r.amt; });
+    const byAmt=(agg)=>(a,b)=>((agg[b]||0)-(agg[a]||0))||a.localeCompare(b,'zh');
+    const cats=Object.keys(catAmt).sort(byAmt(catAmt));
+    const shops2=Object.keys(shopAmt).sort(byAmt(shopAmt));
     const sel=document.getElementById('sd2CatFilter');
     if(sel){
-      const cur=SD.cat;
-      const cats=[...new Set(SD.base.map(r=>r.cat))].sort();
       sel.innerHTML='<option value="">全部品类</option>'+cats.map(c=>`<option value="${sdEsc(c)}">${sdEsc(c)}</option>`).join('');
-      sel.value=cats.includes(cur)?cur:'';
+      sel.value=cats.includes(SD.cat)?SD.cat:'';
       SD.cat=sel.value;
+    }
+    const selS=document.getElementById('sd2ShopFilter');
+    if(selS){
+      selS.innerHTML='<option value="">全部门店</option>'+shops2.map(c=>`<option value="${sdEsc(c)}">${sdEsc(c)}</option>`).join('');
+      selS.value=shops2.includes(SD.shop2)?SD.shop2:'';
+      SD.shop2=selS.value;
     }
 
     // 过滤（搜索 / 品类）
     const q=SD.search.trim().toLowerCase();
     let rows=SD.base.filter(r=>{
       if(SD.cat && r.cat!==SD.cat) return false;
+      if(SD.shop2 && r.shop!==SD.shop2) return false;
       if(q && !((r.code||'').toLowerCase().includes(q)||(r.name||'').toLowerCase().includes(q)||
                 (r.cat||'').toLowerCase().includes(q)||(r.shop||'').toLowerCase().includes(q))) return false;
       return true;
@@ -7513,7 +7590,7 @@
       return `<tr class="${active?'sd2-active':''}">
         <td>${sdEsc(SD.group?r.dateTxt:r.date)}</td>
         <td>${sdEsc(r.shop)}</td>
-        <td><span class="sd2-link" onclick="sdDrill(${i})" title="点击查看该款在所选周期内的逐日成交">${sdEsc(r.code)}</span></td>
+        <td class="sd2-code-cell">${sdImgCell(r.code, r.name)}<span class="sd2-link" onclick="sdDrill(${i})" title="点击查看该款在所选周期内的逐日成交">${sdEsc(r.code)}</span></td>
         <td class="nm-cell-dim" title="${sdEsc(r.name)}">${sdEsc(r.name.length>18?r.name.slice(0,18)+'…':r.name)}</td>
         <td><span class="ip-badge blue">${sdEsc(r.cat)}</span></td>
         <td>${r.qty}</td>
@@ -7534,6 +7611,8 @@
       ' · 共 <b>'+SD.base.length+'</b> 条款级流水'+
       (SD.group?' · 已合并为 <b>'+SD.rows.length+'</b> 行（同店同款跨天合计）':'')+
       ' · 默认按成交金额降序'+
+      (SD.cat?' · 表格内品类 <b>'+sdEsc(SD.cat)+'</b>':'')+
+      (SD.shop2?' · 表格内门店 <b>'+sdEsc(SD.shop2)+'</b>':'')+
       (!shown.length?'':(shown.length<SD.rows.length?' · 当前显示前 '+shown.length+' 行':''));
 
     // 收起 / 展开按钮（数据量大时才出现）
@@ -7591,6 +7670,7 @@
   function sdSetGroup(v){ SD.group=!!v; SD.drill=-1; SD.sig=''; sdRender(); }
   function sdSearch(v){ SD.search=v||''; SD.drill=-1; sdRender(); }
   function sdSetCat(v){ SD.cat=v||''; SD.drill=-1; sdRender(); }
+  function sdSetShop2(v){ SD.shop2=v||''; SD.drill=-1; sdRender(); }
   function sdToggleAll(){ SD.collapse=!SD.collapse; sdRender(); }
 
   // 从「数据经营 → 单店每日明细」的款式入口跳过来：定位到该店该日
@@ -7598,7 +7678,7 @@
     SB.PERIOD='day'; SB.dayOverride=date; FS.month='';
     try{ sbSyncDayPicker(); fsRenderStatus(); }catch(e){}
     sbSetTab('style');
-    SD.search=shop||''; SD.cat=''; SD.group=false; SD.drill=-1; SD.collapse=false; SD.sig='';
+    SD.search=shop||''; SD.cat=''; SD.shop2=''; SD.group=false; SD.drill=-1; SD.collapse=false; SD.sig='';
     const s=document.getElementById('sd2Search'); if(s) s.value=SD.search;
     sbRefresh();
     try{
