@@ -2789,7 +2789,7 @@
     var u=(window.IMG_MAP||{})[code];
     if(!u) return '<span class="sd2-imgbox" title="该款暂无商品主图">'+ph+'</span>';
     return '<span class="sd2-imgbox">'+
-      '<img class="sd2-thumb" src="'+e(u)+'" alt="'+e(name||code)+'" loading="lazy" '+
+      '<img class="sd2-thumb" src="'+e(u)+'" alt="'+e(name||code)+'" '+
       'data-code="'+e(code)+'" data-name="'+e(name||code)+'" '+
       'onerror="this.remove()" onclick="sdZoom(this)" title="点击放大商品图">'+
       ph+'</span>';
